@@ -10,7 +10,7 @@ Debemos incluir esta classe si queremos utilizar el extractor en el controller/m
 
 > use Omatech\Editora\Extractor\Extractor;
 
-Para hacer una primero necesitamos configurar la connexión con la base de datos. Aconsejo crearse un Model que tenga como constructor la connexión a la BBDD y asi cada vez que creamos una instancia ya tendremos hecha la conexión.
+Para hacer una consulta primero necesitamos configurar la connexión con la base de datos. Aconsejo crearse un Model que tenga como constructor la connexión a la BBDD y asi cada vez que creamos una instancia ya tendremos hecha la conexión.
 
     public function __construct() {
 
