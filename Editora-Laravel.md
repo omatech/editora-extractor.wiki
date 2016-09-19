@@ -1,18 +1,6 @@
-Aqui explicaremos como podemos integrar la extracción de la editora en un Laravel.
+Aqui explicaremos como podemos integrar la extracción de la editora en el framework de Laravel.
 
-Lo primero que tenemos que hacer es configurar en nuestro laravel Doctrine (http://www.laraveldoctrine.org), para hacer las extracciones de la Editora. Primero añadiremos la libreria en nuestro proyecto:
-
-> composer require "laravel-doctrine/orm:1.2.*"
-
-Una vez tengamos esta libreria instalada, entonces tendremos que añadirla via ServiceProvider en el archivo `config/app.php`:
-
-> LaravelDoctrine\ORM\DoctrineServiceProvider::class,
-
-Para crear un archivo de configuración de doctrine podemos ejecutar el siguiente comando, en el terminal:
-
-> php artisan vendor:publish --tag="config"
-
-Una vez tengamos la configuración inicializada, tendremos que crear un ServiceProvider para ejecutar el extract, lo creamos con el siguiente comando:
+Para tener instanciado el objeto en todo el proyecto, tendremos que crear un ServiceProvider para ejecutar el extract, lo creamos con el siguiente comando:
 
 > php artisan make:provider ExtractorProvider
 
@@ -34,7 +22,12 @@ Y en este archivo añadimos lo siguiente:
      */
     public function boot(EntityManagerInterface $em)
     {
-        $this->app['conn_doctrine'] = $em->getConnection();
+        $this->app['conn_doctrine'] = [
+            'dbname' => env('DB_DATABASE', 'forge'),
+            'dbuser' => env('DB_USERNAME', 'forge'),
+            'dbpass' => env('DB_PASSWORD', ''),
+            'dbhost' => env('DB_HOST', 'localhost'),
+        ];
     }
 
     /**
