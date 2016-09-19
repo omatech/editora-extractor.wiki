@@ -62,6 +62,19 @@ Para hacer una extracción entonces tendremos que utilizar estas dos lineas:
 
 > App::make('extractor')->extract($query, $params,'array',false)
 
+Ejemplo:
+    
+    public function example($inst_id = null){
+      $lang = App::getLocale();
+      $params = ['id' => $inst_id, 'lang' => $lang, 'debug'=>false, 'metadata' => true];
+      $query='query FetchMenuQuery ($id:Int, $lang:String, $debug:Boolean) {
+        instance(id: $id, lang: $lang, debug: $debug) {
+          id nom_intern link class_id all_values {atri_tag text_val num_val}
+        }
+      }';
+      return App::make('extractor')->extract($query, $params,'array',false);
+    }
+
 En el extract tenemos dos parametros adicionales $output y $ferretizer
 
 $output puede ser: 'array' o 'json' (default 'array')
