@@ -4,11 +4,11 @@ Vamos a incluir las librerias necesarias para hacer el extract.
 
 Añadimos los siguientes paquetes en el composer:
 
-   "require": {
-        "php": ">=5.5.9",
-        "laravel/framework": "5.2.*",
-        "omatech/editora-extractor":"dev-master",
-        "omatech/editora-utils":"dev-master"
+    "require": {
+      "php": ">=5.5.9",
+      "laravel/framework": "5.2.*",
+      "omatech/editora-extractor":"dev-master",
+      "omatech/editora-utils":"dev-master"
     },
  
 Una vez tenemos los paquetes instalados solo tenemos que hacer la configuración inicial. Hemos de añadir el siguiente Service Provider en el archivo `config/app.php`:
