@@ -17,7 +17,7 @@ Una vez tenemos los paquetes instalados solo tenemos que hacer la configuración
 
 Para hacer una extracción entonces tendremos que utilizar estas dos lineas:
 
-> App::make('extractor')->extract($query, $params,'array',false)
+> App::singleton('Extractor')->extract($query, $params,'array',false)
 
 Ejemplo:
     
