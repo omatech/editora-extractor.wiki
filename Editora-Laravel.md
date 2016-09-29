@@ -12,11 +12,20 @@ Añadimos los siguientes paquetes en el composer:
  
 Una vez tenemos los paquetes instalados solo tenemos que hacer la configuración inicial. Hemos de añadir el siguiente Service Provider en el archivo `config/app.php`:
 
+Para Editora Extractor:
 > Omatech\Editora\Extractor\ExtractorServiceProvider::class,
+
+Para Editora Utils
+> Omatech\Editora\Utils\EditoraUtilsServiceProvider::class,
 
 Para hacer una extracción entonces tendremos que utilizar estas dos lineas:
 
-> App::singleton('Extractor')->extract($query, $params,'array',false)
+Extractor:
+> App::make('Extractor')->extract($query, $params,'array',false)
+
+Utils:
+> App::make('Editora')->get_nice_from_id(ID_INSTANCE, CODE_LANG)
+
 
 Ejemplo:
     
