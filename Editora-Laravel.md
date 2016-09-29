@@ -28,7 +28,7 @@ Ejemplo:
           id nom_intern link class_id all_values {atri_tag text_val num_val}
         }
       }';
-      return App::singleton('Extractor')->extract($query, $params,'array',false);
+      return App::make('Extractor')->extract($query, $params,'array',false);
     }
 
 En el extract tenemos dos parametros adicionales $output y $ferretizer
